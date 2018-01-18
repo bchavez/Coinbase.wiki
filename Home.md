@@ -1,1 +1,1 @@
-Welcome to the Coinbase wiki!
+Welcome to the Coinbase .NET/C# Library wiki!
