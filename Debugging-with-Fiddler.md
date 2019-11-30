@@ -61,10 +61,10 @@ For the **Coinbase Client** library, use the `EnableFiddlerDebugProxy` helper se
 
 ```csharp
 var cfg = new Coinbase.ApiKeyConfig
-{
-   ApiKey = "fff",
-   ApiSecret = "ggg"
-};
+   {
+      ApiKey = "fff",
+      ApiSecret = "ggg"
+   };
 var client = new Coinbase.CoinbaseClient(cfg);
 
 client.EnableFiddlerDebugProxy("http://localhost.:8888");
