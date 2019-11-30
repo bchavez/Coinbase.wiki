@@ -4,7 +4,7 @@
 
 ![Fiddler Concept](figure0.png)
 
-The following instructions demonstrate how to set up a local **Fiddler Proxy** to debug a **.NET Application** using **HTTP** or **HTTPS**.
+The following instructions show how to set up a local **Fiddler Proxy** to debug a **.NET Application** using **HTTP** or **HTTPS**.
 
 ## Setup and Configuration
 ### 1. Install
@@ -21,7 +21,7 @@ The following configures **Fiddler** to decrypt **HTTPS** traffic by installing 
 
  ![Fiddler Options - Tools HTTPS Tab](figure1.png)
 
-:bulb: **Note:** If you did not receive a prompt to install a **Root Certificate**, click the `Actions > Trust Root Certificate` button.
+:bulb: ***Note:*** If you did not receive a prompt to install a **Root Certificate**, click the `Actions > Trust Root Certificate` button.
 
 ### 3. Enable `localhost` Proxy Mode
 The following configures **Fiddler** to listen on a local port for proxy traffic.
@@ -43,9 +43,13 @@ Reboot the computer.
 :bulb: ***Reduce Noise***: By default, **Fiddler** starts capturing traffic from all applications at startup. Since we are only interested in debugging local traffic from a single **.NET Application**, you can reduce noise by disabling capturing of live traffic and clearing the traffic traces:
 
 * Press **F12** or ***uncheck*** `File > Capture Traffic`.
+  
   ![Disable Caputre Traffic](figure3.png)
+  
 * Clear the requests list:
+  
   ![Clear Fiddler Request List](figure4.png)
+  
 
 Keep **Fiddler** running in the background. **Fiddler** continues to capture traffic that passes through the `localhost` proxy even though `Capture Traffic` is disabled.
 
