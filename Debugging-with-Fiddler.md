@@ -53,7 +53,7 @@ Reboot the computer.
 
 Keep **Fiddler** running in the background. **Fiddler** continues to capture traffic that passes through the `localhost` proxy even though `Capture Traffic` is disabled.
 
-### 6. Use the `localhost` proxy in .NET Application
+### 6. Use the `localhost` proxy in the .NET Application
 
 Next, instruct your **.NET Application** to use the local **Fiddler** proxy for **HTTP** and **HTTPS** requests. 
 
