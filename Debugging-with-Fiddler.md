@@ -33,25 +33,26 @@ The following configures **Fiddler** to listen on a local port for proxy traffic
 ![Fiddler Options - Tools HTTPS Tab](figure2.png)
 
 
-### 4. Reboot
+### 4. Reboot.
 
+Reboot the computer.
 
 ### 5. Start Fiddler
 
-:bulb: **Reduce Noise**: By default **Fiddler** will start capturing traffic of all applications at start up. Since we are only interested in debugging local traffic from a single **.NET Application** you can reduce noise by disabling capturing of live traffic and clearing the trace:
+:bulb: **Reduce Noise**: By default **Fiddler** will start capturing traffic from all applications at start up. Since we are only interested in debugging local traffic from a single **.NET Application** you can reduce noise by disabling capturing of live traffic and clearing the traffic traces:
 
 * Press **F12** or ***uncheck*** `File > Capture Traffic`.
   ![Disable Caputre Traffic](figure3.png)
 * Clear the requests list:
   ![Clear Fiddler Request List](figure4.png)
 
-Keep **Fiddler** running.
+Keep **Fiddler** running in the background. **Fiddler** will continue to capture any traffic that passes through the `localhost` proxy even when `Capture Traffic` is disabled.
 
 ### 6. Use the `localhost` proxy in .NET Application
 
 Next, instruct your **.NET Application** to use the local **Fiddler** proxy for **HTTP** / **HTTPS** requests. 
 
-For this **Coinbase Client** library in this repository, use the `EnableFiddlerDebugProxy` setup method as demonstrated below:
+For this **Coinbase Client** library, use the `EnableFiddlerDebugProxy` helper setup method that configures the underlying `HttpClient` to use the `localhost` proxy shown below:
 
 ```csharp
 var cfg = new Coinbase.ApiKeyConfig
@@ -67,7 +68,41 @@ var price = await c.Data.GetBuyPriceAsync("BTC-USD");
 price.Data.Dump();
 ```
 
-Then, inspect the Fiddler window to inspect HTTP traffic.
+:bulb: Note: Be sure to include the `.` period at the end of the `localhost.` in the proxy URL. This is not a typo.
 
-* For `HttpClient`, general setup code is as follows:
+### 7. Compile and Run the .NET Application
 
+Next, compile and run the **.NET Application** and invoke any methods that would cause the **.NET Application** to send a web request.
+
+### 8. Inspect the web request and response
+
+Finally, check the **Fiddler** window to inspect **HTTP** and **HTTPS** traffic as shown below:
+ 
+![Fiddler Inspectors](figure5.png)
+
+1. Select the **HTTP** request.
+2. Click the **Inspectors** tab.
+3. Click the **TextView** or other response tabs to inspect the response.
+
+The captured traffic from **Fiddler** should allow you to finally diagnose your issue. Copy, paste, and screenshot any output from **Fiddler** to a third-party to help debug issues you might be having. 
+
+## General Advice and Advanced Debugging
+
+### Configuring raw `HttpClient` to use the local proxy
+In general cases, it may be desirable to configure raw a `HttpClient` to use the `localhost` **Fiddler** proxy. The following code example shows how to setup an `HttpClient` to use the `localhost` proxy:
+
+```csharp
+var handler = new HttpClientHandler()
+   {
+      Proxy = new WebProxy("http://localhost.:8888", BypassOnLocal: false),
+      UseProxy = true
+   };
+var client = new HttpClient(handler);
+
+var r = await client.GetAsync("https://www.google.com");
+```  
+
+### Debugging requests from remote clients
+To debug **HTTP** and **HTTPS** traffic from remote clients you'll need to use a **MITM (man-in-the-middle)** technique. See the following blog post for more information:
+
+* https://bchavez.bitarmory.com/proxycap-fiddler-ssl-error/
