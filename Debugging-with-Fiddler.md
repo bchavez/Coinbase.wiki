@@ -11,7 +11,7 @@ The following instructions show how to set up a local **Fiddler Proxy** to debug
 * Download [**Telerik Fiddler here**](https://www.telerik.com/fiddler).
 
 ### 2. Enable Decryption of HTTPS Traffic
-The following configures **Fiddler** to decrypt **HTTPS** traffic by installing and trusting a self-signed trusted "root certificate" in the local computer's "root certificate" store.
+The following configures **Fiddler** to decrypt **HTTPS** traffic by installing and trusting a self-signed "root certificate" in the local computer's "root certificate" store.
 
 * Go to `Tools > Fiddler Options...`. Click on the `HTTPS` tab.
    * Enable `Capture HTTPS CONNECTs`.
