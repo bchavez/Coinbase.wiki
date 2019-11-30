@@ -65,11 +65,11 @@ var cfg = new Coinbase.ApiKeyConfig
    ApiKey = "fff",
    ApiSecret = "ggg"
 };
-var c = new Coinbase.CoinbaseClient(cfg);
+var client = new Coinbase.CoinbaseClient(cfg);
 
-c.EnableFiddlerDebugProxy("http://localhost.:8888");
+client.EnableFiddlerDebugProxy("http://localhost.:8888");
 
-var price = await c.Data.GetBuyPriceAsync("BTC-USD");
+var price = await client.Data.GetBuyPriceAsync("BTC-USD");
 price.Data.Dump();
 ```
 
